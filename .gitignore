@@ -1,0 +1,8 @@
+# Local tooling and notes, not part of the demo
+.claude/
+.agents/
+.impeccable/
+skills-lock.json
+node_modules/
+# Third-party logo: not published
+assets/brand/

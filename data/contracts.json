@@ -1,0 +1,40 @@
+[
+  { "id": "k1",  "siteId": "10", "cleanerId": "c1", "days": [1, 2, 3, 4, 5], "start": "05:30", "end": "07:30" },
+  { "id": "k2",  "siteId": "75", "cleanerId": "c1", "days": [1, 3, 5],       "start": "07:45", "end": "09:15" },
+  { "id": "k3",  "siteId": "60", "cleanerId": "c1", "days": [1, 2, 3, 4, 5], "start": "09:45", "end": "11:15" },
+  { "id": "k4",  "siteId": "12", "cleanerId": "c1", "days": [1, 2, 3, 4, 5], "start": "12:00", "end": "14:00" },
+
+  { "id": "k5",  "siteId": "44", "cleanerId": "c2", "days": [1, 2, 3, 4, 5], "start": "05:30", "end": "07:30" },
+  { "id": "k6",  "siteId": "41", "cleanerId": "c2", "days": [1, 2, 3, 4, 5], "start": "08:00", "end": "11:00" },
+  { "id": "k7",  "siteId": "24", "cleanerId": "c2", "days": [2, 4],          "start": "15:00", "end": "17:00" },
+
+  { "id": "k8",  "siteId": "52", "cleanerId": "c3", "days": [1, 2, 3, 4, 5], "start": "06:00", "end": "08:00" },
+  { "id": "k9",  "siteId": "63", "cleanerId": "c3", "days": [1, 2, 3, 4, 5], "start": "08:30", "end": "10:30" },
+  { "id": "k10", "siteId": "15", "cleanerId": "c3", "days": [1, 2, 3, 4, 5], "start": "16:30", "end": "18:30" },
+
+  { "id": "k11", "siteId": "30", "cleanerId": "c4", "days": [1, 2, 3, 4, 5], "start": "06:00", "end": "08:30" },
+  { "id": "k12", "siteId": "33", "cleanerId": "c4", "days": [1, 2, 3, 4, 5], "start": "11:00", "end": "13:00" },
+  { "id": "k13", "siteId": "30", "cleanerId": "c4", "days": [1, 3],          "start": "14:00", "end": "16:00" },
+
+  { "id": "k14", "siteId": "80", "cleanerId": "c5", "days": [1, 2, 3, 4],    "start": "08:00", "end": "11:00" },
+  { "id": "k15", "siteId": "82", "cleanerId": "c5", "days": [1, 2, 3, 4],    "start": "12:00", "end": "16:00" },
+
+  { "id": "k16", "siteId": "71", "cleanerId": "c6", "days": [1, 2, 3, 4, 5], "start": "08:00", "end": "11:00" },
+  { "id": "k17", "siteId": "24", "cleanerId": "c6", "days": [1, 3, 5],       "start": "14:30", "end": "17:00" },
+  { "id": "k18", "siteId": "21", "cleanerId": "c6", "days": [3],             "start": "17:30", "end": "20:00" },
+
+  { "id": "k19", "siteId": "71", "cleanerId": "c7", "days": [1, 2, 4, 5],    "start": "12:00", "end": "14:00" },
+  { "id": "k20", "siteId": "21", "cleanerId": "c7", "days": [1, 2, 4, 5],    "start": "17:00", "end": "19:30" },
+
+  { "id": "k21", "siteId": "33", "cleanerId": "c8", "days": [1, 2, 3, 4, 5], "start": "06:00", "end": "09:00" },
+  { "id": "k22", "siteId": "30", "cleanerId": "c8", "days": [2, 4, 5],       "start": "09:30", "end": "12:00" },
+  { "id": "k23", "siteId": "12", "cleanerId": "c8", "days": [1, 2, 3, 4, 5], "start": "15:00", "end": "17:00" },
+
+  { "id": "k24", "siteId": "30", "cleanerId": "c9", "days": [1, 3],          "start": "09:30", "end": "12:00" },
+  { "id": "k25", "siteId": "80", "cleanerId": "c9", "days": [5],             "start": "08:00", "end": "11:00" },
+  { "id": "k26", "siteId": "82", "cleanerId": "c9", "days": [5],             "start": "12:00", "end": "16:00" },
+  {"id": "k27", "siteId": "92", "cleanerId": "c11", "days": [1, 2, 3, 4, 5], "start": "05:30", "end": "07:30"},
+  {"id": "k28", "siteId": "91", "cleanerId": "c11", "days": [1, 3, 5], "start": "08:30", "end": "10:30"},
+  {"id": "k29", "siteId": "90", "cleanerId": "c10", "days": [1, 2, 3, 4, 5], "start": "17:00", "end": "19:00"},
+  {"id": "k30", "siteId": "91", "cleanerId": "c10", "days": [2, 4], "start": "12:00", "end": "14:00"}
+]

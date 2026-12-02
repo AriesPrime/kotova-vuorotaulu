@@ -1,0 +1,21 @@
+[
+  {"id": "10", "name": "Kauppakeskus Torikulma", "short": "Torikulma", "area": "Keskusta", "x": 5, "y": 5, "requires": ["avain-10"], "window": {"start": "05:00", "end": "09:00"}, "backups": ["c5"]},
+  {"id": "12", "name": "Lasiranta Oy (toimisto)", "short": "Lasiranta", "area": "Satama", "x": 7.6, "y": 4.1, "requires": [], "window": {"start": "06:00", "end": "18:00"}, "backups": ["c8", "c3"]},
+  {"id": "15", "name": "Hammaslääkäriasema Hymy", "short": "Hymy", "area": "Keskusta", "x": 5.6, "y": 5.7, "requires": ["hygienia"], "window": {"start": "16:00", "end": "20:00"}, "backups": ["c6"]},
+  {"id": "21", "name": "Päiväkoti Satakieli", "short": "Satakieli", "area": "Mäntylä", "x": 2, "y": 8, "requires": ["hygienia"], "window": {"start": "16:30", "end": "20:00"}, "backups": ["c6"]},
+  {"id": "24", "name": "Mäntylän koulu", "short": "Mäntylän koulu", "area": "Mäntylä", "x": 2.7, "y": 8.7, "requires": ["lattiahoito"], "window": {"start": "14:00", "end": "21:00"}, "backups": ["c2", "c6"]},
+  {"id": "30", "name": "Konepaja Rautio", "short": "Rautio", "area": "Teollisuusalue", "x": 10.4, "y": 1.6, "requires": ["turvaperehdytys"], "window": {"start": "06:00", "end": "16:00"}, "backups": ["c9"]},
+  {"id": "33", "name": "Varasto Logipiste", "short": "Logipiste", "area": "Teollisuusalue", "x": 11.1, "y": 2.3, "requires": ["turvaperehdytys"], "window": {"start": "06:00", "end": "15:00"}, "backups": ["c4"]},
+  {"id": "41", "name": "As Oy Koivurinne", "short": "Koivurinne", "area": "Koivikko", "x": 8.6, "y": 9, "requires": [], "window": {"start": "08:00", "end": "16:00"}, "backups": []},
+  {"id": "44", "name": "Kuntosali Voima", "short": "Voima", "area": "Koivikko", "x": 9.1, "y": 8.3, "requires": [], "window": {"start": "05:00", "end": "09:00"}, "backups": []},
+  {"id": "52", "name": "Kaupunginkirjasto", "short": "Kirjasto", "area": "Keskusta", "x": 4.6, "y": 5.4, "requires": [], "window": {"start": "06:00", "end": "10:00"}, "backups": ["c5"]},
+  {"id": "60", "name": "Lakitoimisto Virta & Co", "short": "Virta & Co", "area": "Satama", "x": 7, "y": 3.4, "requires": ["avain-60"], "window": {"start": "07:00", "end": "13:00"}, "backups": ["c4"]},
+  {"id": "63", "name": "Ravintola Laituri", "short": "Laituri", "area": "Satama", "x": 7.8, "y": 3, "requires": [], "window": {"start": "08:00", "end": "11:00"}, "backups": ["c1"]},
+  {"id": "71", "name": "Palvelutalo Kotiranta", "short": "Kotiranta", "area": "Mäntylä", "x": 1.5, "y": 7, "requires": ["hygienia"], "window": {"start": "08:00", "end": "15:00"}, "backups": ["c7"]},
+  {"id": "75", "name": "Pankkikonttori Kulma", "short": "Kulma", "area": "Keskusta", "x": 5.2, "y": 4.4, "requires": ["ikkunat"], "window": {"start": "07:00", "end": "10:00"}, "backups": ["c7"]},
+  {"id": "80", "name": "Kaupungintalo", "short": "Kaupungintalo", "area": "Keskusta", "x": 5.4, "y": 5.1, "requires": ["ikkunat"], "window": {"start": "07:00", "end": "11:00"}, "backups": ["c9"]},
+  {"id": "82", "name": "Toimitalo Kivijalka", "short": "Kivijalka", "area": "Keskusta", "x": 5.9, "y": 4.9, "requires": [], "window": {"start": "12:00", "end": "18:00"}, "backups": ["c9"]},
+  {"id": "90", "name": "Päiväkoti Pikkukala", "short": "Pikkukala", "area": "Koivikko", "x": 8.9, "y": 9.6, "requires": ["hygienia"], "window": {"start": "16:30", "end": "20:00"}, "backups": []},
+  {"id": "91", "name": "Satamakonttori Oy", "short": "Satamakonttori", "area": "Satama", "x": 7.3, "y": 2.7, "requires": [], "window": {"start": "06:00", "end": "18:00"}, "backups": ["c1"]},
+  {"id": "92", "name": "Kuntokeskus Liike", "short": "Liike", "area": "Keskusta", "x": 4.9, "y": 4.6, "requires": [], "window": {"start": "05:00", "end": "09:00"}, "backups": ["c3"]}
+]

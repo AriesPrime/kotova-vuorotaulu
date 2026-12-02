@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vuorotaulu – siivousdemo</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="preload">
+  <div class="page">
+    <header class="top">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#000c54"/><path d="M14.5 14.5l7.5 16 7.5-16" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+        <h1>Vuorotaulu</h1>
+        <p class="muted"><span class="sub-long">Siivoustöiden viikkosuunnittelu · <span class="nowrap" id="sub-range">7.–11.12.2026 (viikko 50)</span></span><span class="sub-short" id="sub-short">Viikko 50 · 7.–11.12.</span></p>
+        </div>
+      </div>
+      <button id="btn-request" aria-label="Uusi siivouspyyntö"><span class="long">Uusi siivouspyyntö</span><span class="short" aria-hidden="true">Uusi pyyntö</span></button>
+    </header>
+
+    <section class="status" aria-live="polite">
+      <div id="status-text"></div>
+      <button class="primary" data-fill disabled>Täytä avoimet</button>
+    </section>
+
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">Hae työntekijää tai kohdetta</span>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+        <input id="search" type="search" placeholder="Hae työntekijää tai kohdetta" autocomplete="off">
+      </label>
+      <span id="result-count" class="muted"></span>
+      <div class="seg views" role="group" aria-label="Näkymä">
+        <button data-view="week">Viikko</button>
+        <button data-day-view>Päivä</button>
+      </div>
+      <div class="seg nav" role="group" aria-label="Siirry">
+        <button data-nav="-5" aria-label="Edellinen viikko" title="Edellinen viikko"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5L3.5 8 8 12.5M12.5 3.5L8 8l4.5 4.5"/></svg></button>
+        <button data-nav="-1" aria-label="Edellinen päivä" title="Edellinen päivä"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
+        <button data-today>Tänään</button>
+        <button data-nav="1" aria-label="Seuraava päivä" title="Seuraava päivä"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+        <button data-nav="5" aria-label="Seuraava viikko" title="Seuraava viikko"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5L8 8l-4.5 4.5M8 3.5l4.5 4.5L8 12.5"/></svg></button>
+      </div>
+      <div class="seg density" role="group" aria-label="Tiheys">
+        <button data-density="roomy" title="Työt kellonaikoineen ja nimineen">Nimet</button>
+        <button data-density="compact" title="Työt aikajanana, sopii suurelle henkilöstölle">Aikajana</button>
+      </div>
+      <details class="legend-toggle">
+        <summary>Merkit</summary>
+        <ul class="legend legend-pop" aria-label="Merkkien selitykset">
+        <li><span class="swatch" aria-hidden="true"></span>Työ (avaa klikkaamalla)</li>
+        <li><span class="swatch open" aria-hidden="true"></span>Avoin, ei tekijää</li>
+        <li><span class="swatch skipped" aria-hidden="true"></span>Jää tekemättä</li>
+        <li><span class="dot" aria-hidden="true"></span>Muutettu</li>
+        <li><span class="swatch started" aria-hidden="true"></span>Alkanut jo, ei tekijää</li>
+        <li><span class="swatch today" aria-hidden="true"></span>Tänään</li>
+        <li><span class="swatch past" aria-hidden="true"></span>Mennyt päivä</li>
+        <li><span class="swatch sick" aria-hidden="true"></span>Sairas</li>
+        <li><span class="legend-meter" aria-hidden="true"><span></span></span>Viikkotunnit lähes täynnä</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="board-frame">
+      <main class="board-wrap" tabindex="0" aria-label="Työvuorot">
+        <div id="board" class="board"></div>
+        <div class="more-wrap"><button id="more-below" class="more-below" hidden></button></div>
+      </main>
+      <span class="edge l" aria-hidden="true"></span><span class="edge r" aria-hidden="true"></span>
+    </div>
+
+    <footer class="foot">
+      <span>Demo Siivous Oy · kuvitteellinen aineisto</span>
+      <span class="foot-actions">
+        <button class="link" id="btn-log">Tapahtumaloki (<span id="log-count">0</span>)</button>
+        <button class="link" id="btn-reset">Palauta demo alkutilaan</button>
+      </span>
+    </footer>
+  </div>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <div id="toast" class="toast" role="status">
+    <span data-toast-text></span>
+    <button class="toast-undo" data-undo>Kumoa</button>
+  </div>
+
+  <dialog id="dlg-job" class="fixed" aria-labelledby="job-title">
+    <div id="job-body" class="frame"></div>
+  </dialog>
+
+  <dialog id="dlg-cleaner" class="fixed" aria-labelledby="cleaner-title">
+    <div id="cleaner-body" class="frame"></div>
+  </dialog>
+
+  <dialog id="dlg-sick" aria-labelledby="sick-title">
+    <form method="dialog">
+      <h2 id="sick-title">Sairasilmoitus: <span data-name></span></h2>
+      <div class="row">
+        <label class="field">Alkaen <select name="from"></select></label>
+        <label class="field">Asti <select name="to"></select></label>
+      </div>
+      <p class="muted" data-impact aria-live="polite"></p>
+      <menu><button value="cancel" formnovalidate>Peruuta</button><button value="ok" class="primary">Tee sairasilmoitus</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-request" aria-labelledby="req-title">
+    <form method="dialog">
+      <h2 id="req-title">Uusi siivouspyyntö</h2>
+      <label class="field">Kohde
+        <input name="site" list="site-options" placeholder="Hae kohdetta nimellä tai alueella" autocomplete="off" required>
+      </label>
+      <datalist id="site-options"></datalist>
+      <div class="row">
+        <label class="field">Päivä <select name="date"></select></label>
+        <label class="field">Kesto <select name="dur">
+          <option value="60">1 h</option><option value="90">1,5 h</option><option value="120" selected>2 h</option><option value="180">3 h</option>
+        </select></label>
+        <label class="field">Alkaa <select name="start" required></select></label>
+      </div>
+      <p class="muted" data-window></p>
+      <menu><button value="cancel" formnovalidate>Peruuta</button><button value="ok" class="primary">Etsi tekijä</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-fill" class="fixed" aria-labelledby="fill-title">
+    <form method="dialog" class="frame">
+      <header class="dlg-head">
+        <div>
+          <h2 id="fill-title">Ehdotus avoimiin töihin</h2>
+          <p class="muted">Vaikeimmin täytettävät työt ratkaistaan ensin. Mitään ei tallenneta ennen hyväksyntää.</p>
+        </div>
+      </header>
+      <div class="scroll" data-plan></div>
+      <menu class="dlg-foot"><button value="cancel">Peruuta</button><button value="ok" class="primary" data-accept>Hyväksy ehdotus</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-log" class="fixed" aria-labelledby="log-title">
+    <div class="frame">
+      <header class="dlg-head">
+        <h2 id="log-title">Tapahtumaloki</h2>
+        <button class="icon" data-close-dialog aria-label="Sulje"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </header>
+      <ol id="log" class="scroll log"></ol>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
