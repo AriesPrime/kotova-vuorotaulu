@@ -1,5 +1,7 @@
 # Vuorotaulu – siivousyrityksen sijaissuunnittelun minidemo
 
+**Kokeile selaimessa: https://ariesprime.github.io/kotova-vuorotaulu/** (ei asennusta)
+
 Selaimessa toimiva demo vuorosuunnittelijalle. Kolmen viikon siivoukset näkyvät yhtenä tauluna. Kun työntekijä ilmoittaa sairastumisesta, hänen työnsä siirtyvät avoimiksi, ja sovellus suosittelee jokaiseen sijaista ja perustelee suosituksensa. Jos kukaan ei sovi sellaisenaan, sovellus ehdottaa poikkeusta (ylityö tai aloitusajan siirto asiakkaan sallimassa ajassa) tai muuta ratkaisua.
 
 Kaikki tiedot ovat kuvitteellisia: henkilöt, asiakkaat, kaupunginosat ja koordinaatit. Sovelluksella ei ole yhteyksiä ulkoisiin järjestelmiin. Tila tallentuu vain käyttäjän omaan selaimeen (localStorage).
